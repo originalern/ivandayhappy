@@ -1,0 +1,938 @@
+@use '../base/variables' as *;
+
+.page-main {
+  display: flex;
+  flex-direction: column;
+  gap: toREM(100);
+}
+
+.hero {
+  position: relative;
+  min-height: min(83vh, toREM(690));
+  padding-top: toREM(38);
+}
+
+.avatar {
+  position: relative;
+  bottom: toREM(49);
+  left: 50%;
+  width: clamp(18rem, 38vw, 251rem);
+  transform: translateX(-55%);
+}
+
+.avatar::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+
+  background: linear-gradient(to bottom, rgba(29, 29, 29, 0) 0%, rgb(29, 29, 29, 100) 100%);
+}
+
+.hero__title {
+  position: absolute;
+  z-index: 1;
+  top: 44%;
+  left: 50%;
+  margin: 0;
+  color: rgba(160, 190, 180, .28);
+  font-family: $font-display;
+  font-size: clamp(3.6rem, 8vw, 6.4rem);
+  line-height: .9;
+  letter-spacing: -.03em;
+  white-space: nowrap;
+  transform: translate(-50%, -50%);
+}
+
+.hero__portrait {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.hero__bio {
+  position: absolute;
+  z-index: 3;
+  top: toREM(83);
+  right: 0;
+  width: min(31%, toREM(280));
+}
+
+.hero__bio h1 {
+  margin: 0 0 toREM(10);
+  font-family: $font-body;
+  font-size: $font-size-heading-desktop;
+  font-weight: 700;
+  line-height: $line-height-heading;
+}
+
+.hero__bio p {
+  margin: 0;
+  color: $color-body-text;
+  font-size: $font-size-text-desktop;
+  line-height: $line-height-text;
+}
+
+.stats {
+  position: absolute;
+  z-index: 4;
+  right: 0;
+  bottom: toREM(16);
+  left: 0;
+  display: grid;
+  grid-template-columns: repeat(6, toREM(150));
+  justify-content: center;
+  gap: toREM(12);
+}
+
+.stat-card {
+  display: grid;
+  width: toREM(150);
+  height: toREM(150);
+  place-items: center;
+  border: 1px solid rgba(255, 255, 255, .16);
+  border-radius: toREM(9);
+  background: linear-gradient(145deg, rgba(255, 255, 255, .16), rgba(255, 255, 255, .055));
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, .12),
+    0 8px 22px rgba(0, 0, 0, .14);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+.stat-card__value {
+  font-family: $font-number;
+  font-size: toREM(80);
+  font-weight: 700;
+  line-height: 1;
+}
+
+.stat-card__circle {
+  display: grid;
+  width: toREM(100);
+  height: toREM(100);
+  place-items: center;
+  border: 1px solid rgba(255, 255, 255, .15);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, .18);
+  box-shadow:
+    inset 0 1px 4px rgba(255, 255, 255, .12),
+    0 3px 12px rgba(0, 0, 0, .12);
+  color: rgba(255, 255, 255, .82);
+  font-family: 'Rajdhani', sans-serif;
+  font-size: toREM(85);
+  line-height: 1;
+}
+
+// Карточки отчета прошлого сезона.
+.season-report {
+  padding-bottom: toREM(100);
+}
+
+.season-report__title {
+  margin: 0 0 toREM(48);
+  font-family: $font-body;
+  font-size: $font-size-heading-desktop;
+  font-weight: 700;
+  line-height: $line-height-heading;
+  text-align: center;
+}
+
+.report-cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: toREM(28);
+  width: min(100%, toREM(884));
+  margin-inline: auto;
+}
+
+.report-card {
+  display: flex;
+  min-height: toREM(356);
+  flex-direction: column;
+  align-items: center;
+  padding: toREM(70) toREM(24) toREM(32);
+  border: 1px solid transparent;
+  border-radius: toREM(42);
+  background: linear-gradient(145deg, rgba(255, 255, 255, .055), rgba(255, 255, 255, .02));
+  text-align: center;
+}
+
+.report-card__icon {
+  display: block;
+  width: toREM(64);
+  height: toREM(64);
+  margin-bottom: toREM(32);
+}
+
+.report-card__title {
+  margin: 0 0 toREM(16);
+  font-family: $font-body;
+  font-size: $font-size-subheading-desktop;
+  font-weight: 700;
+  line-height: $line-height-heading;
+}
+
+.report-card__text {
+  max-width: toREM(230);
+  margin: 0;
+  color: $color-body-text;
+  font-size: $font-size-text-desktop;
+  line-height: $line-height-text;
+}
+
+.training-report {
+  display: flex;
+  flex-direction: column;
+  gap: toREM(44);
+  padding-top: toREM(12);
+  padding-bottom: toREM(12);
+}
+
+.training-report__header {
+  max-width: toREM(850);
+  margin-inline: auto;
+  text-align: center;
+}
+
+.training-report__eyebrow {
+  margin: 0 0 toREM(12);
+  color: $color-accent;
+  font-size: toREM(11);
+  letter-spacing: .14em;
+  text-transform: uppercase;
+}
+
+.training-report__title {
+  margin: 0 0 toREM(20);
+  font-family: $font-body;
+  font-size: $font-size-heading-desktop;
+  font-weight: 700;
+  line-height: $line-height-heading;
+  text-transform: uppercase;
+}
+
+.training-report__summary {
+  margin: 0;
+  color: $color-body-text;
+  font-size: $font-size-text-desktop;
+  line-height: $line-height-text;
+}
+
+.training-report__section {
+  display: flex;
+  flex-direction: column;
+  gap: toREM(20);
+}
+
+.training-report__section-title {
+  margin: 0;
+  font-size: $font-size-subheading-desktop;
+  font-weight: 700;
+  line-height: $line-height-heading;
+}
+
+.strength-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: toREM(16);
+}
+
+.strength-card {
+  padding: toREM(22);
+  border: 1px solid rgba(255, 255, 255, .14);
+  border-radius: toREM(18);
+  background: linear-gradient(145deg, rgba(255, 255, 255, .055), rgba(255, 255, 255, .02));
+}
+
+.strength-card__topline {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: toREM(12);
+  margin-bottom: toREM(18);
+}
+
+.strength-card__topline h4 {
+  margin: 0;
+  font-size: $font-size-subheading-desktop;
+  font-weight: 700;
+  line-height: $line-height-heading;
+}
+
+.strength-card__growth {
+  flex: 0 0 auto;
+  color: $color-accent;
+  font-size: toREM(22);
+  line-height: 1;
+}
+
+.strength-card__metrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: toREM(10);
+  margin: 0 0 toREM(16);
+  padding: toREM(14) 0;
+  border-top: 1px solid rgba(255, 255, 255, .12);
+  border-bottom: 1px solid rgba(255, 255, 255, .12);
+}
+
+.strength-card__metrics div {
+  display: flex;
+  flex-direction: column;
+  gap: toREM(5);
+}
+
+.strength-card__metrics dt {
+  color: $color-muted;
+  font-size: toREM(10);
+}
+
+.strength-card__metrics dd {
+  margin: 0;
+  font-size: toREM(13);
+  font-weight: 700;
+}
+
+.strength-card p {
+  margin: 0;
+  color: $color-body-text;
+  font-size: $font-size-text-desktop;
+  line-height: $line-height-text;
+}
+
+.strength-card p strong {
+  color: $color-text;
+}
+
+.strength-card__current {
+  margin: 0 0 toREM(16) !important;
+  color: $color-text !important;
+  font-size: $font-size-text-desktop !important;
+  font-weight: 700;
+}
+
+.athlete-profile {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1px;
+  overflow: hidden;
+  margin: 0;
+  border: 1px solid rgba(255, 255, 255, .14);
+  border-radius: toREM(16);
+  background: rgba(255, 255, 255, .14);
+}
+
+.athlete-profile div {
+  display: flex;
+  justify-content: space-between;
+  gap: toREM(16);
+  padding: toREM(16) toREM(20);
+  background: #1b1b22;
+}
+
+.athlete-profile dt {
+  color: $color-muted;
+}
+
+.athlete-profile dd {
+  margin: 0;
+  font-weight: 700;
+  text-align: right;
+}
+
+.athlete-profile__note {
+  margin: toREM(-8) 0 0;
+  color: $color-muted;
+  font-size: $font-size-text-desktop;
+  line-height: $line-height-text;
+}
+
+.training-conclusion {
+  padding: clamp(toREM(24), 5vw, toREM(52));
+  border: 1px solid rgba(181, 199, 192, .26);
+  border-radius: toREM(24);
+  background:
+    radial-gradient(ellipse at 100% 0%, rgba(80, 105, 112, .18), transparent 55%),
+    rgba(255, 255, 255, .035);
+}
+
+.training-conclusion .training-report__eyebrow {
+  margin-bottom: toREM(16);
+}
+
+.training-conclusion h3 {
+  margin: 0 0 toREM(20);
+  font-size: $font-size-heading-desktop;
+  line-height: $line-height-heading;
+  text-transform: uppercase;
+}
+
+.training-conclusion > p:not(.training-report__eyebrow) {
+  max-width: toREM(850);
+  margin: 0 0 toREM(16);
+  color: $color-body-text;
+  font-size: $font-size-text-desktop;
+  line-height: $line-height-text;
+}
+
+.training-conclusion__final {
+  margin-top: toREM(28) !important;
+  margin-bottom: 0 !important;
+  color: $color-text !important;
+  font-size: $font-size-subheading-desktop !important;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.coach__messege {
+  grid-template-columns: 1fr;
+  gap: 40px;
+  width: min(calc(100% - toREM(60)), toREM(950));
+  margin-inline: auto;
+  padding-bottom: toREM(40);
+}
+
+.coach__avatar {
+  display: flex;
+  justify-content: space-around;
+  flex-direction: row;
+  align-items: center;
+  gap: toREM(45);
+  padding-bottom: toREM(15);
+}
+
+.coach__photo {
+  width: toREM(90);
+  height: toREM(90);
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.coach__mail {
+  width: toREM(50);
+  height: toREM(50);
+  margin-left: toREM(25);
+}
+
+.coach__mail-container {
+  margin-top: toREM(50);
+}
+
+.new_messege {
+  display: flex;
+  flex-direction: column;
+  padding: clamp(1.5rem, 5vw, 3.5rem);
+  border-radius: toREM(50);
+  background: linear-gradient(145deg, rgba(255, 255, 255, .055), rgba(255, 255, 255, .02));
+  border: 1px solid rgba(181, 199, 192, 0.26);
+}
+
+.new_messege h2 {
+  margin: 0 0 toREM(18);
+  font-family: $font-body;
+  font-size: $font-size-heading-desktop;
+  font-weight: 700;
+  line-height: $line-height-heading;
+}
+
+.new_messege p {
+  margin: 0 0 toREM(18);
+  color: $color-body-text;
+  font-size: $font-size-text-desktop;
+  line-height: $line-height-text;
+}
+
+.new_messege p:last-child {
+  margin-bottom: 0;
+}
+
+.new__goals {
+  display: flex;
+  max-width: toREM(550);
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: toREM(68);
+}
+
+.new-goals__container {
+  display: flex;
+  flex-direction: column;
+  gap: toREM(40);
+}
+
+.new__goal {
+  display: flex;
+  flex-direction: row;
+  gap: toREM(30);
+  padding: clamp(1.5rem, 5vw, 3.5rem);
+  border-radius: toREM(50);
+  background: radial-gradient(ellipse at 100% 0%, rgba(80, 105, 112, .18), transparent 55%),rgba(255, 255, 255, .035);
+  border: 1px solid rgba(181, 199, 192, 0.26);
+}
+
+.new__goal img {
+      max-width: 6.25rem;
+    margin: 0;
+}
+
+.new-goal__text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content:flex-start;
+  
+}
+
+.new__goals > h2,
+.new-goal__text h3 {
+  font-size: $font-size-subheading-desktop;
+  line-height: $line-height-heading;
+}
+
+.new-goal__text p {
+  color: $color-body-text;
+  font-size: $font-size-text-desktop;
+  line-height: $line-height-text;
+}
+
+.main-divider {
+  width: min(calc(100% - toREM(60)), toREM(950));
+  height: 1px;
+  margin: toREM(-25) auto;
+  border: 0;
+  background: rgba(255, 255, 255, .2);
+}
+
+.season-awards {
+  display: flex;
+  width: min(calc(100% - toREM(36)), toREM(500));
+  padding: clamp(1.5rem, 5vw, 3.5rem);
+  flex-direction: column;
+  align-items: center;
+  margin-block: toREM(50);
+  margin-inline: auto;
+  padding: toREM(4) toREM(20) toREM(32);
+  text-align: center;
+}
+
+.season-awards__title {
+  margin: 0 0 toREM(14);
+  font-size: $font-size-subheading-desktop;
+  font-weight: 700;
+  line-height: $line-height-heading;
+}
+
+.season-awards__caption {
+  margin: 0;
+  font-size: toREM(12);
+}
+
+.season-awards__list {
+  display: flex;
+  justify-content: center;
+  gap: toREM(50);
+  width: 100%;
+  margin-top: toREM(34);
+}
+
+.season-awards__item {
+  display: grid;
+  width: toREM(106);
+  height: toREM(106);
+  flex: 0 0 toREM(106);
+  place-items: center;
+  border-radius: 50%;
+  background: #22213e;
+  font-family: $font-body;
+  font-size: toREM(60);
+  font-weight: 700;
+  line-height: 1;
+}
+
+.expert-opinions {
+  padding-bottom: toREM(12);
+}
+
+.expert-opinions__title {
+  margin: 0 0 toREM(56);
+  font-size: $font-size-subheading-desktop;
+  font-weight: 700;
+  line-height: $line-height-heading;
+  text-align: center;
+}
+
+.expert-opinions__list {
+  display: flex;
+  flex-direction: column;
+  gap: toREM(54);
+  width: min(100%, toREM(800));
+  margin-inline: auto;
+}
+
+.expert-review {
+  display: grid;
+  grid-template-columns: toREM(80) minmax(0, 1fr);
+  gap: toREM(24);
+  align-items: start;
+}
+
+.expert-review:not(:last-child) {
+  padding-bottom: toREM(30);
+  border-bottom: 1px solid rgba(255, 255, 255, .16);
+}
+
+.expert-review__photo {
+  width: toREM(64);
+  height: toREM(64);
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.expert-review__content blockquote {
+  margin: 0 0 toREM(14);
+  color: $color-body-text;
+  font-size: $font-size-text-desktop;
+  font-style: italic;
+  line-height: $line-height-text;
+}
+
+.expert-review__name {
+  margin: 0;
+  font-size: $font-size-text-desktop;
+  font-weight: 700;
+}
+
+@media (max-width: 700px) {
+  .hero {
+    display: flex;
+    min-height: 0;
+    flex-direction: column;
+    padding-top: toREM(34);
+  }
+
+  .hero__title {
+    top: toREM(175);
+    font-size: clamp(3.4rem, 17vw, 6rem);
+  }
+
+  .avatar {
+    position: relative;
+    bottom: auto;
+    left: 50%;
+    width: min(92%, toREM(390));
+    height: auto;
+    margin-top: toREM(4);
+    transform: translateX(-52%);
+  }
+
+  .avatar::after {
+    content: '';
+    position: absolute;
+    z-index: 2;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(to bottom, rgba(29, 29, 29, 0) 0%, rgb(29, 29, 29, 100) 100%);
+  }
+
+  .hero__bio {
+    position: relative;
+    top: auto;
+    right: auto;
+    width: 100%;
+    margin-top: toREM(20);
+  }
+
+  .hero__bio h1 {
+    font-size: $font-size-heading-mobile;
+  }
+
+  .hero__bio p {
+    font-size: $font-size-text-mobile;
+    line-height: $line-height-text;
+  }
+
+  .stats {
+    position: relative;
+    bottom: auto;
+    margin-top: toREM(50);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: toREM(10);
+  }
+
+  .stat-card {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1;
+  }
+
+  .stat-card__value p {
+    font-size: 10px;
+  }
+
+  .stat-card__circle {
+    font-size: toREM(35);
+    width: 67%;
+    height: 67%;
+  }
+
+  .season-report {
+    padding-bottom: toREM(56);
+  }
+
+  .season-report__title {
+    margin-bottom: toREM(28);
+    font-size: $font-size-heading-mobile;
+  }
+
+  .report-cards {
+    grid-template-columns: 1fr;
+    gap: toREM(18);
+    max-width: toREM(420);
+  }
+
+  .report-card {
+    min-height: toREM(300);
+    padding: toREM(44) toREM(28) toREM(32);
+  }
+
+  .report-card__icon {
+    margin-bottom: toREM(24);
+  }
+
+  .report-card__title {
+    font-size: $font-size-subheading-mobile;
+  }
+
+  .report-card__text {
+    font-size: $font-size-text-mobile;
+    line-height: $line-height-text;
+  }
+
+  .training-report {
+    gap: toREM(32);
+    padding-top: 0;
+  }
+
+  .training-report__eyebrow {
+    font-size: toREM(9);
+    line-height: 1.5;
+  }
+
+  .training-report__title {
+    font-size: $font-size-heading-mobile;
+  }
+
+  .training-report__summary {
+    font-size: $font-size-text-mobile;
+    line-height: $line-height-text;
+    text-align: left;
+  }
+
+  .training-report__section-title {
+    font-size: $font-size-subheading-mobile;
+  }
+
+  .strength-grid {
+    grid-template-columns: 1fr;
+    gap: toREM(12);
+  }
+
+  .strength-card {
+    padding: toREM(18);
+  }
+
+  .strength-card__topline h4 {
+    font-size: $font-size-subheading-mobile;
+  }
+
+  .strength-card__growth {
+    font-size: toREM(19);
+  }
+
+  .strength-card__metrics {
+    gap: toREM(6);
+  }
+
+  .strength-card__metrics dt {
+    font-size: toREM(9);
+  }
+
+  .strength-card__metrics dd {
+    font-size: toREM(11);
+  }
+
+  .strength-card p {
+    font-size: $font-size-text-mobile;
+    line-height: $line-height-text;
+  }
+
+  .athlete-profile {
+    grid-template-columns: 1fr;
+  }
+
+  .athlete-profile div {
+    padding: toREM(13) toREM(16);
+    font-size: $font-size-text-mobile;
+  }
+
+  .training-conclusion {
+    padding: toREM(22);
+  }
+
+  .training-conclusion h3 {
+    font-size: $font-size-heading-mobile;
+  }
+
+  .training-conclusion > p:not(.training-report__eyebrow) {
+    font-size: $font-size-text-mobile;
+    line-height: $line-height-text;
+  }
+
+  .training-conclusion__final {
+    font-size: $font-size-subheading-mobile !important;
+  }
+
+  .coach__messege {
+    grid-template-columns: toREM(60) minmax(0, 1fr);
+    gap: toREM(14);
+    margin-top: toREM(20);
+    width: calc(100% - toREM(36));
+  }
+
+  .coach__avatar {
+    gap: toREM(24);
+  }
+
+  .coach__photo {
+    width: toREM(56);
+    height: toREM(56);
+  }
+
+  .coach__mail {
+    width: toREM(40);
+    height: toREM(40);
+    margin-left: toREM(8);
+  }
+
+  .new_messege h2 {
+    font-size: $font-size-heading-mobile;
+  }
+
+  .new_messege p {
+    font-size: $font-size-text-mobile;
+    line-height: $line-height-text;
+  }
+
+  .new__goals > h2,
+  .new-goal__text h3 {
+    font-size: $font-size-subheading-mobile;
+  }
+
+  .new-goal__text p {
+    font-size: $font-size-text-mobile;
+    line-height: $line-height-text;
+  }
+
+  .new__goals {
+    display: flex;
+    max-width: toREM(550);
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: toREM(68);
+  }
+
+  .new-goals__container {
+    display: flex;
+    flex-direction: column;
+    gap: toREM(40);
+  }
+
+  .new__goal {
+    display: flex;
+    flex-direction: column;
+    gap: toREM(30);
+  }
+  
+ .new__goal img {
+  display: flex;
+  justify-content: center;
+  margin-inline: auto;
+  max-width: toREM(100);
+  }
+
+  .new-goal__text {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+  }
+
+  .main-divider {
+    width: calc(100% - toREM(36));
+  }
+
+  .season-awards {
+    min-height: toREM(360);
+    padding-top: 0;
+  }
+
+  .season-awards__title {
+    font-size: $font-size-subheading-mobile;
+  }
+
+  .season-awards__list {
+    gap: toREM(24);
+  }
+
+  .season-awards__item {
+    width: toREM(88);
+    height: toREM(88);
+    flex-basis: toREM(88);
+    font-size: toREM(50);
+  }
+
+  .expert-opinions__title {
+    margin-bottom: toREM(36);
+    font-size: $font-size-subheading-mobile;
+  }
+
+  .expert-opinions__list {
+    gap: toREM(30);
+  }
+
+  .expert-review {
+    grid-template-columns: toREM(54) minmax(0, 1fr);
+    gap: toREM(14);
+  }
+
+  .expert-review__photo {
+    width: toREM(48);
+    height: toREM(48);
+  }
+
+  .expert-review__content blockquote {
+    font-size: $font-size-text-mobile;
+    line-height: $line-height-text;
+  }
+
+  .expert-review__name {
+    font-size: $font-size-text-mobile;
+  }
+
+  .line-goals {
+    border-radius: 1px solid #e8e8e8;
+  }
+}
+
+@media (max-width: 360px) {
+  .stats {
+    gap: toREM(8);
+  }
+}
+

@@ -1,0 +1,8 @@
+// Главный файл стилей: здесь подключаются небольшие файлы из папок ниже.
+@use 'base/reset';
+@use 'base/variables' as *;
+@use 'base/typography';
+@use 'layout/container';
+@use 'components/header';
+@use 'components/main';
+

@@ -1,0 +1,119 @@
+@use '../base/variables' as *;
+
+.site-shell {
+  min-height: 100vh;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 50% 68%, rgba(39, 39, 47, .75), transparent 58%),
+    linear-gradient(135deg, #1d1d1d 0%, #16163c 90%);
+}
+
+.site-header {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  padding-top: toREM(24);
+}
+
+.brand {
+  display: grid;
+  gap: toREM(3);
+  color: inherit;
+  text-decoration: none;
+}
+
+.brand__name {
+  font-family: 'Rajdhani', sans-serif;
+  font-size: toREM(17);
+  line-height: 1;
+}
+
+.brand__caption {
+  color: $color-muted;
+  font-size: toREM(8);
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+.site-nav {
+  display: flex;
+  align-items: center;
+  gap: toREM(22);
+  padding-top: toREM(4);
+}
+
+.site-nav a {
+  color: $color-text;
+  font-size: toREM(10);
+  text-decoration: none;
+}
+
+.site-nav a + a {
+  position: relative;
+}
+
+.site-nav a + a::before {
+  position: absolute;
+  top: 0;
+  left: toREM(-12);
+  height: 1em;
+  border-left: 1px solid #77777c;
+  content: '';
+}
+
+.menu-toggle {
+  display: none;
+}
+
+@media (max-width: 700px) {
+  .site-header {
+    align-items: center;
+    padding-top: toREM(20);
+  }
+
+  .site-nav {
+    display: none;
+  }
+
+  .menu-toggle {
+    display: grid;
+    width: toREM(42);
+    height: toREM(42);
+    padding: 0;
+    place-items: center;
+    border: 1px solid rgba(255, 255, 255, .2);
+    border-radius: 50%;
+    background: rgba(255, 255, 255, .08);
+    color: $color-text;
+  }
+
+  .menu-toggle span,
+  .menu-toggle span::before,
+  .menu-toggle span::after {
+    display: block;
+    width: toREM(16);
+    height: 1px;
+    background: currentColor;
+  }
+
+  .menu-toggle span {
+    position: relative;
+  }
+
+  .menu-toggle span::before,
+  .menu-toggle span::after {
+    position: absolute;
+    left: 0;
+    content: '';
+  }
+
+  .menu-toggle span::before {
+    top: toREM(-5);
+  }
+
+  .menu-toggle span::after {
+    top: toREM(5);
+  }
+}

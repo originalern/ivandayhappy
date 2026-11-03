@@ -1,0 +1,6 @@
+@use '../base/variables' as *;
+
+.container {
+  width: min(calc(100% - toREM(48)), $container-width);
+  margin-inline: auto;
+}
