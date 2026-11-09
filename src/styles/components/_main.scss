@@ -432,7 +432,7 @@
 }
 
 .season-event__content h3 {
-  margin: 0 0 toREM(12);
+  margin: 0 0 toREM(14);
   font-size: $font-size-text-desktop;
   font-weight: 700;
   line-height: $line-height-heading;
@@ -441,7 +441,7 @@
 .season-event__content p {
   margin: 0;
   color: $color-body-text;
-  font-size: toREM(12);
+  font-size: toREM(15);
   line-height: $line-height-text;
 }
 
@@ -751,7 +751,7 @@
   }
 
   .season-mood__title {
-    margin-bottom: toREM(28);
+    margin-bottom: toREM(40);
     font-size: $font-size-subheading-mobile;
   }
 
@@ -761,7 +761,7 @@
   }
 
   .season-mood__column {
-    gap: toREM(28);
+    gap: toREM(50);
   }
 
   .season-mood__column--offset {
@@ -779,12 +779,12 @@
   }
 
   .season-event__content h3 {
-    margin-bottom: toREM(8);
+    margin-bottom: toREM(10);
     font-size: $font-size-text-mobile;
   }
 
   .season-event__content p {
-    font-size: toREM(11);
+    font-size: toREM(12);
   }
 
   .report-cards {
@@ -902,8 +902,18 @@
     width: calc(100% - toREM(36));
   }
 
+  .attention {
+    display: flex;
+    flex-direction: row;
+    justify-content: flex-start
+    }
+
   .coach__avatar {
     gap: toREM(24);
+    display: flex;
+    flex-direction: row;
+    justify-content: flex-start;
+    margin-left: toREM(30);
   }
 
   .coach__photo {
@@ -976,7 +986,6 @@
   }
 
   .season-awards {
-    min-height: toREM(360);
     padding-top: 0;
   }
 
