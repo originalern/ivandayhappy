@@ -388,6 +388,63 @@
   text-transform: uppercase;
 }
 
+.season-mood {
+  width: min(calc(100% - toREM(48)), toREM(900));
+}
+
+.season-mood__title {
+  margin: 0 0 toREM(48);
+  font-size: $font-size-subheading-desktop;
+  font-weight: 700;
+  line-height: $line-height-heading;
+  text-align: center;
+}
+
+.season-mood__columns {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: toREM(44);
+}
+
+.season-mood__column {
+  display: flex;
+  flex-direction: column;
+  gap: toREM(52);
+}
+
+.season-mood__column--offset {
+  padding-top: toREM(92);
+}
+
+.season-event {
+  display: grid;
+  grid-template-columns: toREM(100) minmax(0, 1fr);
+  align-items: start;
+  gap: toREM(24);
+}
+
+.season-event__image {
+  display: block;
+  width: toREM(100);
+  height: toREM(100);
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.season-event__content h3 {
+  margin: 0 0 toREM(12);
+  font-size: $font-size-text-desktop;
+  font-weight: 700;
+  line-height: $line-height-heading;
+}
+
+.season-event__content p {
+  margin: 0;
+  color: $color-body-text;
+  font-size: toREM(12);
+  line-height: $line-height-text;
+}
+
 .coach__messege {
   grid-template-columns: 1fr;
   gap: 40px;
@@ -687,6 +744,47 @@
   .season-report__title {
     margin-bottom: toREM(28);
     font-size: $font-size-heading-mobile;
+  }
+
+  .season-mood {
+    width: calc(100% - toREM(36));
+  }
+
+  .season-mood__title {
+    margin-bottom: toREM(28);
+    font-size: $font-size-subheading-mobile;
+  }
+
+  .season-mood__columns {
+    grid-template-columns: 1fr;
+    gap: toREM(28);
+  }
+
+  .season-mood__column {
+    gap: toREM(28);
+  }
+
+  .season-mood__column--offset {
+    padding-top: 0;
+  }
+
+  .season-event {
+    grid-template-columns: toREM(100) minmax(0, 1fr);
+    gap: toREM(16);
+  }
+
+  .season-event__image {
+    width: toREM(100);
+    height: toREM(100);
+  }
+
+  .season-event__content h3 {
+    margin-bottom: toREM(8);
+    font-size: $font-size-text-mobile;
+  }
+
+  .season-event__content p {
+    font-size: toREM(11);
   }
 
   .report-cards {
